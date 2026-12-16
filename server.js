@@ -193,15 +193,15 @@ function ensureAdmin() {
   const users = readJSON(USERS_FILE);
   if (users.some((u) => u.role === 'admin')) return;
   const email = (process.env.ADMIN_EMAIL || 'admin@sifatdropshipping.com').toLowerCase();
-  const usingDefault = !process.env.ADMIN_PASSWORD;
-  const password = process.env.ADMIN_PASSWORD || '***REMOVED***';
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) { console.warn('ADMIN_PASSWORD not set — skipping admin account creation.'); return; }
   users.push({
     id: 'u_' + crypto.randomBytes(6).toString('hex'),
     name: 'Jack Sifat Khan', email, phone: '', city: 'Dhaka', address: '',
     role: 'admin', passwordHash: hashPassword(password), createdAt: nowDhaka()
   });
   writeJSON(USERS_FILE, users);
-  console.log(`👑 Admin account created → ${email}${usingDefault ? '  /  password: ***REMOVED***  (CHANGE THIS: set ADMIN_PASSWORD env var before first run)' : ''}`);
+  console.log(`Admin account created for ${email}`);
 }
 
 /* ------------------------------------------------------------------ *
