@@ -41,8 +41,7 @@ SifatDropShipping_FullStack/
 npm install
 npm start            # → http://localhost:3000
 ```
-**Admin login (Merchant Dashboard):** `admin@sifatdropshipping.com` / `***REMOVED***`
-⚠️ Change this *before* the first run: `ADMIN_EMAIL=you@x.com ADMIN_PASSWORD='a-strong-one' npm start`.
+**Admin login (Merchant Dashboard):** set `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables before the first run — there is no default password.
 (The admin account is created on first boot only if no admin exists in `users.json`.)
 
 | Env var | Purpose |
